@@ -1,4 +1,4 @@
-LIBREVPN ANDROID 1.1 — PROJET SOURCE (APK NON COMPILÉ)
+LIBREVPN ANDROID 1.2 — PROJET SOURCE (APK NON COMPILÉ)
 
 Interface originale jaune et blanc, conçue dans le prolongement de LibreVPN Windows.
 Android 8.0 et supérieur (API 26), cible Android 15 (API 35).
@@ -78,3 +78,23 @@ leurs propres applications, pas par LibreVPN ; leurs politiques s'appliquent.
 Conservez un moyen de connexion déjà fonctionnel tant que les tests locaux ne sont
 pas concluants. Respectez la réglementation locale applicable.
 Aucun test depuis la Chine, ni tunnel réel, ni compilation APK effectués ici.
+
+VERSION 1.2 — TEST EXPÉRIMENTAL
+- Cache valide lu au lancement avant une éventuelle requête réseau.
+- En mode Automatique : un relais sélectionné puis jusqu’à cinq alternatives
+  distinctes. Choix manuel ou fichier importé : une tentative.
+- Une tentative est limitée à environ 20 secondes (activité ouverte). L’arrêt
+  doit être confirmé par le moteur avant un nouvel essai. Si l’arrêt n’est pas
+  confirmé sous 10 secondes, vérifier le moteur OpenVPN manuellement.
+- Le bouton central permet d’interrompre une tentative ; pas de retry en arrière-plan garanti.
+- Le classement VPN Gate n’est pas un test de vitesse réelle. Le débit, le
+  fonctionnement en Chine, la compatibilité avec les versions d’OpenVPN et
+  l’état du tunnel doivent être vérifiés sur l’appareil. Aucun moteur nouveau.
+- 16 tests Java locaux (catalogue, profils, choix des alternatives). Pas de
+  compilation APK ni de validation du cycle de connexion Android en 1.2.
+- Mise à jour GitHub : téléverser les dossiers app et tests à la racine du dépôt
+  existant en conservant les chemins. Le workflow corrigé est déjà présent dans
+  votre dépôt ; inutile de le recréer.
+- Les APK debug de deux exécutions GitHub peuvent utiliser des clés différentes.
+  En cas de conflit de signature, désinstaller uniquement LibreVPN 1.1 (cache
+  local perdu), puis installer 1.2. Ne pas désinstaller OpenVPN ni ChamVPN.

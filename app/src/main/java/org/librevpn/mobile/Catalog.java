@@ -25,7 +25,7 @@ final class Catalog {
     }
     static List<Relay> fetch(File cache) throws IOException {
         HttpsURLConnection c=(HttpsURLConnection)new URL(URL_STRING).openConnection();
-        c.setConnectTimeout(15000);c.setReadTimeout(20000);c.setInstanceFollowRedirects(false);c.setRequestProperty("User-Agent","LibreVPN Android/1.1");
+        c.setConnectTimeout(15000);c.setReadTimeout(20000);c.setInstanceFollowRedirects(false);c.setRequestProperty("User-Agent","LibreVPN Android/1.2");
         try {if(c.getResponseCode()!=200)throw new IOException("HTTP "+c.getResponseCode());try(InputStream in=c.getInputStream()){byte[] raw=readBounded(in,25_000_000);List<Relay> result=parse(new String(raw,StandardCharsets.UTF_8));
             File tmp=null;try{tmp=File.createTempFile("catalog-",".tmp",cache.getParentFile());try(OutputStream out=new FileOutputStream(tmp)){out.write(raw);}if(!tmp.renameTo(cache))throw new IOException("Cache non enregistré");}catch(IOException ignored){}finally{if(tmp!=null)tmp.delete();}return result;}} finally{c.disconnect();}
     }
@@ -41,6 +41,12 @@ final class Catalog {
             }catch(RuntimeException ignored){}
         }
         out.sort(Comparator.comparingLong((Relay r)->r.score).reversed());if(out.isEmpty())throw new IOException("Aucun relais compatible trouvé");return out;
+    }
+    // Preserve catalog ranking, avoid retrying the same relay, and cap attempts.
+    static List<Relay> alternatives(List<Relay> list,int selected,int limit){
+        List<Relay> out=new ArrayList<>();Set<String> seen=new HashSet<>();
+        if(selected>=0&&selected<list.size())seen.add(list.get(selected).ip);
+        for(Relay r:list){if(out.size()>=limit)break;if(seen.add(r.ip))out.add(r);}return out;
     }
     static String profile(String raw,String forcedIp){
         if(raw.length()>200000||raw.indexOf(0)>=0)throw new IllegalArgumentException("Profil invalide");

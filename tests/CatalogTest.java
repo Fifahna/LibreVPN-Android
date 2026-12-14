@@ -18,6 +18,10 @@ public class CatalogTest {
         check(Catalog.csv("a,\"b,c\",d").get(1).equals("b,c"));
         boolean tooBig=false;try{Catalog.readBounded(new ByteArrayInputStream(new byte[4]),3);}catch(IOException e){tooBig=true;}check(tooBig);
         File cache=File.createTempFile("librevpn-test",".csv");try{try(OutputStream out=new FileOutputStream(cache)){out.write(csv.getBytes(StandardCharsets.UTF_8));}check(Catalog.readCache(cache,System.currentTimeMillis()).size()==2);boolean expired=false;try{Catalog.readCache(cache,cache.lastModified()+Catalog.CACHE_MAX_AGE+1);}catch(IOException e){expired=true;}check(expired);}finally{cache.delete();}
+        check(Catalog.alternatives(list,0,5).size()==1&&Catalog.alternatives(list,0,5).get(0).ip.equals("8.8.8.8"));
+        check(Catalog.alternatives(list,1,1).get(0).ip.equals("9.9.9.9"));
+        check(Catalog.alternatives(list,0,0).isEmpty());
+        check(Catalog.alternatives(java.util.Arrays.asList(list.get(0),list.get(0),list.get(1)),0,5).size()==1);
         System.out.println(n+" tests de logique réussis.");
     }
 }
