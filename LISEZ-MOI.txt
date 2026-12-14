@@ -1,0 +1,80 @@
+LIBREVPN ANDROID 1.1 — PROJET SOURCE (APK NON COMPILÉ)
+
+Interface originale jaune et blanc, conçue dans le prolongement de LibreVPN Windows.
+Android 8.0 et supérieur (API 26), cible Android 15 (API 35).
+Le projet commande le moteur gratuit OpenVPN for Android d'Arne Schwabe via son API
+publique. Ce moteur doit être installé séparément (pas OpenVPN Connect).
+https://play.google.com/store/apps/details?id=de.blinkt.openvpn
+https://f-droid.org/packages/de.blinkt.openvpn/
+
+COMPILATION — AU CHOIX
+A. Android Studio : extraire le ZIP, ouvrir le dossier contenant settings.gradle,
+installer le SDK Android 35 et Gradle 8.9, utiliser JDK 17, synchroniser puis
+Build > Build Bundle(s) / APK(s) > Build APK(s) (le nom du menu peut varier).
+En ligne de commande, avec Gradle 8.9 disponible : gradle :app:assembleDebug
+Fichier obtenu : app/build/outputs/apk/debug/app-debug.apk
+
+B. GitHub Actions (compilation sans Android Studio) :
+1. Créer un dépôt GitHub, éventuellement privé.
+2. Extraire le ZIP et déposer à la RACINE du dépôt tous les fichiers et dossiers
+   du projet, y compris .github/workflows/android.yml (dossier masqué).
+3. Ouvrir Actions > Compiler LibreVPN Android > Run workflow.
+4. Après réussite, ouvrir l'exécution, télécharger l'artifact LibreVPN-Android-APK,
+   extraire app-debug.apk et transférer le fichier sur le téléphone.
+Le workflow est fourni mais n'a pas été exécuté dans l'environnement de livraison.
+La signature debug convient aux tests personnels, pas à une publication officielle.
+
+UTILISATION SUR LE TÉLÉPHONE
+1. Installer le moteur OpenVPN for Android depuis Google Play ou F-Droid.
+2. Installer l'APK LibreVPN compilé ; Android peut demander l'autorisation
+   d'installation depuis cette source. Ne pas désactiver les protections globales.
+3. Déconnecter ChamVPN ou tout autre VPN, ouvrir LibreVPN.
+4. Actualiser les serveurs. Choisir Automatique (score VPN Gate) ou un pays/relais.
+5. Appuyer sur le bouton rond, lire l'avertissement et accepter les autorisations
+   d'OpenVPN et d'Android. Le moteur peut ouvrir son propre écran.
+6. L'état Connecté est prévu seulement après confirmation du moteur pour le profil
+   LibreVPN. Vérifier ensuite l'IP publique et les fuites DNS/IPv6 indépendamment.
+7. Appuyer de nouveau sur le bouton pour déconnecter. Si l'état est incertain,
+   ouvrir directement OpenVPN for Android et vérifier/arrêter le tunnel.
+8. Si le catalogue est inaccessible, importer un .ovpn compatible téléchargé
+   depuis https://www.vpngate.net/en/ ; les certificats doivent être intégrés.
+   Un profil est reconstruit avec une liste limitée de paramètres. Les profils
+   exigeant d'autres options peuvent échouer. Pour un relais VPN Gate demandant
+   un identifiant, saisir vpn / vpn dans le moteur si nécessaire.
+
+LIMITES / CONFIDENTIALITÉ
+- Aucun abonnement ni compte LibreVPN, aucune publicité dans LibreVPN.
+- Les serveurs sont bénévoles : débit, pays et disponibilité variables.
+- Accès depuis la Chine non garanti, y compris à l'API du catalogue.
+- VPN Gate conserve des journaux : https://www.vpngate.net/en/about_abuse.aspx
+- Pas de kill switch intégré, pas de garantie de protection IPv6/DNS ni d'anonymat.
+- Ne pas utiliser pour la banque, les documents professionnels confidentiels ou
+  les informations sensibles. Le moteur externe gère le tunnel et sa notification.
+- Le projet enregistre localement l'identifiant du profil pour suivre son état ;
+  OpenVPN conserve les profils dans sa propre application.
+- Les tests locaux portent uniquement sur le parseur et le filtrage du catalogue.
+  Compilation Android, autorisations et tunnel réel restent à valider.
+
+API EXTERNE
+API publique OpenVPN for Android : https://github.com/schwabe/ics-openvpn
+Les signatures AIDL et le format Parcelable suivent l'interface publique d'Arne
+Schwabe. Les fichiers d'interface externe sont exemptés de la GPLv2 selon l'amont.
+Aucun binaire du moteur OpenVPN n'est inclus ni modifié dans ce projet.
+
+VERSION 1.1 — SECOURS RÉSEAU (CHINE / RÉSEAUX FILTRÉS)
+Le dernier catalogue HTTPS validé est conservé localement pendant 72 h au maximum.
+Si le téléchargement échoue, il est relu automatiquement. Les relais peuvent avoir
+changé ou être bloqués ; ce cache ne fournit pas une connexion Internet à lui seul.
+Le bouton Secours réseau donne accès à deux clients indépendants, à installer depuis
+leurs sources officielles :
+- Proton VPN Free : https://protonvpn.com/free-vpn
+  Configuration Chine : https://protonvpn.com/support/does-protonvpn-work-in-china
+  Compte gratuit requis ; activer Stealth et le routage alternatif dans le client.
+- Psiphon : https://www.psiphon.ca/en/download
+  Si le site est inaccessible, demander les fichiers officiels par courriel vide à
+  get@psiphon3.com. L'offre gratuite peut comporter des limites ou de la publicité.
+Ne lancez qu'un seul VPN à la fois. Les connexions de secours sont contrôlées par
+leurs propres applications, pas par LibreVPN ; leurs politiques s'appliquent.
+Conservez un moyen de connexion déjà fonctionnel tant que les tests locaux ne sont
+pas concluants. Respectez la réglementation locale applicable.
+Aucun test depuis la Chine, ni tunnel réel, ni compilation APK effectués ici.
